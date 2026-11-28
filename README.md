@@ -238,7 +238,7 @@ Everything from here happens in your web browser.
 
 ![The three details from the e-mail](docs/screenshots/guide/b07_connection.png)
 
-> You are an existing Tarsus customer and got a *license key*? Put it into **License key**, just below, and leave the brain ID empty.
+> You are an existing Tarsus customer and got a *license key*? Put it into **License key**, just below, and leave the brain ID empty. Use the API key from the same e-mail, not the API key of your Tarsus account: a license key works only together with the API key it was issued for.
 
 **8.** Scroll down and remove the tick at **Mock mode (demo)** (4) *(Mock-Modus (Demo))*. While it is ticked, the coach only shows sample answers.
 
