@@ -396,6 +396,18 @@ A learner counts as completed once the progress reaches the object's completion 
 
 The coach works **without a mouse** and **with screen readers** (NVDA, JAWS, VoiceOver, TalkBack). It is built to WCAG 2.2 level AA and follows the WAI-ARIA patterns for dialogs, radio groups and live regions – in every mode, in the teacher's panels, on the material list and in the plugin's forms. Automated checks find no violations (see *How it was checked* below). An audit by an accessibility expert – needed for a formal report under EN 301 549 or Germany's BITV 2.0 – has not been done yet (see *Not covered yet*).
 
+**What it looks like** – taken with the keyboard alone, version 2.2.1 on ILIAS 10:
+
+| The first stop in the coach | Right: in words and a ✓ | Wrong: in words, a ✗ and the right answer |
+|:--:|:--:|:--:|
+| ![The keyboard focus on the link "Skip to the input field", with a clear focus ring](docs/screenshots/a11y/a11y_skip.png) | ![A question after Check: the chosen answer True with a tick, the verdict "Correct! Well spotted." with the focus on it](docs/screenshots/a11y/a11y_verdict_right.png) | ![A question after Check: the chosen answer 54 with a cross, the verdict "Not quite. The right answer is: 56" with the focus on it](docs/screenshots/a11y/a11y_verdict_wrong.png) |
+| **Skip to the input field**, with its focus ring | The focus moves to the verdict | Never a colour alone |
+
+| A side panel is a dialog | Before a step that cannot be undone |
+|:--:|:--:|
+| ![The sources panel open as a dialog, the keyboard focus on its Close button](docs/screenshots/a11y/a11y_dialog.png) | ![The coach's dialog "The running conversation will end. Continue?" with the keyboard focus on Cancel](docs/screenshots/a11y/a11y_confirm.png) |
+| The focus moves in, <kbd>Tab</kbd> reaches **Close**, <kbd>Esc</kbd> closes it | The focus starts on **Cancel**, <kbd>Esc</kbd> cancels |
+
 **Keys**
 
 | Key | What it does |
