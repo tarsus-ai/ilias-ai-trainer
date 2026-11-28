@@ -97,7 +97,7 @@ The buttons above the coach open panels that slide in from the right, as in Tars
 | Settings | Evaluation | History |
 |:--:|:--:|:--:|
 | ![Settings panel](docs/screenshots/v2/teacher_settings.png) | ![Evaluation panel](docs/screenshots/v2/teacher_evaluation.png) | ![History panel](docs/screenshots/v2/teacher_history.png) |
-| Modes, interaction type, thinking level, didactics (conversation style, DQR level, target group, taxonomy levels, question types, learning pace), sources, spoken questions, visual accessibility and the completion threshold. Options outside the customer's package are shown locked. | Every learner's result, progress and learning status, the distribution of results, a filter by group and a CSV export. | One learner's conversation, read only, and how their experience points and learning units grew over the last 30 days. |
+| Modes, interaction type, thinking level, didactics (conversation style, DQR level, target group, taxonomy levels, question types, learning pace), sources, spoken questions, accessible content and the completion threshold. Options outside the customer's package are shown locked. | Every learner's result, progress and learning status, the distribution of results, a filter by group and a CSV export. | One learner's conversation, read only, and how their experience points and learning units grew over the last 30 days. |
 
 | Materials |
 |:--:|
@@ -394,7 +394,7 @@ A learner counts as completed once the progress reaches the object's completion 
 
 ## Accessibility: screen readers and keyboard
 
-The coach works **without a mouse** and **with screen readers** (NVDA, JAWS, VoiceOver, TalkBack). It follows WCAG 2.2 level AA and the WAI-ARIA patterns for dialogs, radio groups and live regions – in every mode, in the teacher's panels and on the material list.
+The coach works **without a mouse** and **with screen readers** (NVDA, JAWS, VoiceOver, TalkBack). It is built to WCAG 2.2 level AA and follows the WAI-ARIA patterns for dialogs, radio groups and live regions – in every mode, in the teacher's panels, on the material list and in the plugin's forms. Automated checks find no violations (see *How it was checked* below). An audit by an accessibility expert – needed for a formal report under EN 301 549 or Germany's BITV 2.0 – has not been done yet (see *Not covered yet*).
 
 **Keys**
 
@@ -423,7 +423,7 @@ The coach works **without a mouse** and **with screen readers** (NVDA, JAWS, Voi
 
 **Live interaction:** the call itself runs in a page Tarsus provides. Starting it, its frame and the mode around it work with the keyboard and are labelled; the focus moves into the call's frame when it starts.
 
-**How it was checked:** [axe-core](https://github.com/dequelabs/axe-core) (WCAG 2.0, 2.1 and 2.2, levels A and AA, plus best practices) on every screen – question and answer, sources, a question before and after **Check**, learning units, live interaction, the teacher's settings and evaluation panels and the material list – reports no violations on ILIAS 9, 10, 11 and 12. A keyboard-only session was recorded with a virtual screen reader ([Guidepup](https://github.com/guidepup/virtual-screen-reader)); an excerpt:
+**How it was checked (version 2.2.1):** [axe-core](https://github.com/dequelabs/axe-core) (WCAG 2.0, 2.1 and 2.2, levels A and AA, plus best practices) on every screen – question and answer, sources, a question before and after **Check**, learning units, live interaction, the teacher's settings and evaluation panels, the material list, the confirmation dialogs (the coach's and ILIAS's for **Reset chat history**) and the forms for the object's settings, the plugin's configuration and the plan – reports no violations on ILIAS 9, 10, 11 and 12. A keyboard-only run checks where the focus lands – after a new question, after **Check**, in a learning unit, after closing a panel or a dialog. A keyboard-only session was recorded with a virtual screen reader ([Guidepup](https://github.com/guidepup/virtual-screen-reader)); an excerpt:
 
 ```text
 Tab                link, Skip to the input field
@@ -437,6 +437,13 @@ Tab, Enter         Correct. (heading) – Correct! Well spotted. 2 / 12 XP, Resu
 Enter on "View sources"   dialog, References, modal
 Esc                button, View sources
 ```
+
+**Not covered yet**
+
+- Tests by people with NVDA, JAWS, VoiceOver and TalkBack – the session above uses a virtual screen reader.
+- The WCAG criteria that need a person's judgement, for example whether labels, instructions and messages are clear.
+- Zoom to 400 % (320 pixels wide), wider text spacing and Windows' high-contrast mode.
+- What Tarsus generates: AI-driven pages, simulations and the live call page. The plugin shows them but cannot check them; with *Accessible content* on, Tarsus describes them in words.
 
 Found something that does not work with your screen reader? Please [open an issue](https://github.com/tarsus-ai/ilias-ai-trainer/issues) – it is fixed with priority.
 
@@ -481,6 +488,7 @@ docs/screenshots/          the screenshots in this README
 - Version 2.0.1 ran the same walk-through in demo mode on ILIAS 9.25 (PHP 8.1 and 8.2), 10.13 (PHP 8.3), 11.6 (PHP 8.4) and the 12.0 beta (PHP 8.4 and 8.5) – update from 2.0.0, the four modes, sources, the teacher panels and reset – with every PHP message from the plugin's files recorded, deprecation notices included: none.
 - Version 2.1.0 renders Tarsus's texts with React-Markdown's pipeline and KaTeX. The renderer was compared with React-Markdown itself (identical output for 36 sample texts: formulas, tables, lists, links, HTML, footnotes), and the demo walk-through plus a check of tables, formulas, KaTeX's fonts, answer options with formulas and unsafe input ran on ILIAS 9.25, 10.13, 11.6 and the 12.0 beta, updated from 2.0.1 with **Update** in the plugin list.
 - Version 2.2.0 follows ILIAS's development rules: forms and dialogs of ILIAS's UI framework, the coach's script as ES6 modules, calls through ilCurlConnection, uploads through ILIAS's upload service. PHPStan with ILIAS's own rules against ILIAS 9 to 12 finds only the cron classes of the other ILIAS versions and, on ILIAS 12, the object's tabs, for which ILIAS has no replacement yet; php-cs-fixer and ESLint with ILIAS's configurations find nothing. The old and the new forms store identical values for the same input. The update from the published 2.1.2 zip (also without `composer du`), the demo walk-through, the Markdown checks and the accessibility audit – now also over the forms and dialogs – ran on ILIAS 9.25, 10.13, 11.6 and the 12.0 beta, the walk-through also with ILIAS 9 on PHP 8.1 and ILIAS 12 on PHP 8.5, without a single PHP message from the plugin's files.
+- Version 2.2.1 ran the demo walk-through, the Markdown checks and the accessibility audit again on ILIAS 9.25, 10.13, 11.6 and the 12.0 beta; the update from the published 2.2.0 zip with the installer and **Test connection** against the real Tarsus (right key, made-up key, no connection) were checked on all four.
 - **The coach's script** follows ILIAS's JavaScript rules: ES6 modules in `templates/js/src`, checked with ILIAS's ESLint configuration (Airbnb) and bundled with Rollup into `templates/js/dist/tarsus.js`, as ILIAS does with its own scripts. In `templates/js`: `npm ci` once, then `npm run lint` and `npm run build`; commit the rebuilt bundle with the modules.
 - A version bump needs `composer du` before ILIAS offers **Update** in the plugin list.
 - **Releases** are published by the [Release workflow](.github/workflows/release.yml): bump `$version` in `plugin.php`, add the version's section to `CHANGELOG.md` and push to `main` – the workflow tags the commit, builds `Tarsus-ilias-plugin-<version>.zip` with `git archive` (repository-only files such as `docs/` are left out) and creates the GitHub release with the changelog section as notes.
