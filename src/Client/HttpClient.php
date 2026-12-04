@@ -2,9 +2,11 @@
 
 namespace TarsusIlias\Client;
 
+use TarsusIlias\Guardrail\BlockedException;
 use TarsusIlias\Index\Status;
 use TarsusIlias\Material\BitType;
 use TarsusIlias\Output\Media;
+use TarsusIlias\Support\Budget;
 use TarsusIlias\Support\Ilias;
 
 /**
@@ -21,12 +23,16 @@ use TarsusIlias\Support\Ilias;
  *
  * What a call costs is not estimated here: Tarsus records it in the
  * brain's usage, which is the only figure the plugin shows and limits by.
+ * A call that costs AI credits also carries the month's limit, so Tarsus
+ * enforces it as well (see CREDIT_PATHS).
  *
  * Widgets are read by their type, as Tarsus sends them; a page is taken
  * from data.code of a genericWebWidget or genericLiveWidget and nowhere
  * else. All transport and protocol failures surface as TransportException
  * so the guardrails pipeline stays in control; HTTP 409 (a widget sent
- * again in Build knowledge) surfaces as ReplayException.
+ * again in Build knowledge) surfaces as ReplayException, and HTTP 402 (the
+ * month's AI-credit limit reached at Tarsus) as the budget refusal of the
+ * guardrails.
  *
  * @author  Tarsus GmbH
  * @license GPL-3.0-or-later
@@ -67,6 +73,20 @@ class HttpClient implements ClientInterface
      * directly.
      */
     public const LICENSE_FIELD = 'license_key';
+
+    /**
+     * The calls that cost AI credits. They carry the month's limit
+     * (max_ai_credits, counted from the first of the month like the brain
+     * figure), so Tarsus refuses them once the brain's credits reach it -
+     * also between the plugin's own checks of the figure.
+     */
+    public const CREDIT_PATHS = [
+        '/api/t0/activity/generate/next/widgets',
+        '/api/t0/activity/generate/audio/explainer/stack',
+        '/api/t0/activity/evaluate/open-question/widget',
+        '/api/t0/activity/evaluate/cross-multiplication-question/widget',
+        '/api/t0/activity/evaluate/trade-costing-question/widget',
+    ];
 
     protected string $baseurl;
     protected string $apikey;
@@ -1674,7 +1694,7 @@ class HttpClient implements ClientInterface
             throw new ConfigurationException('err_notconfigured');
         }
 
-        $params = $this->requestFields($params);
+        $params = $this->limitFields($path, $this->requestFields($params));
 
         $url = (strncmp($path, '/', 1) === 0)
             ? $baseurl . $path
@@ -1707,6 +1727,16 @@ class HttpClient implements ClientInterface
             $widget = is_array($decoded) ? ($decoded['replay']['widget'] ?? null) : null;
             if (is_array($widget)) {
                 throw new ReplayException($widget);
+            }
+        }
+
+        if ($httpcode === 402) {
+            // Tarsus refuses the call: the brain's AI credits this month reached
+            // the limit it carried. The same refusal as the plugin's own budget
+            // gate, with the same message.
+            $decoded = json_decode((string) $response, true);
+            if (is_array($decoded) && is_array($decoded['aiCreditLimit'] ?? null)) {
+                throw new BlockedException('budget');
             }
         }
 
@@ -1746,6 +1776,30 @@ class HttpClient implements ClientInterface
         } elseif (isset($params['brain_id']) && (string) $params['brain_id'] === '') {
             unset($params['brain_id']);
         }
+        return $params;
+    }
+
+    /**
+     * A call that costs AI credits carries the month's limit: max_ai_credits
+     * and the first of the month as start_timestamp, the period of the brain
+     * figure the plugin shows. Tarsus refuses the call (HTTP 402) once the
+     * brain's credits this month reach the limit. Without a limit (0), and on
+     * every other call, the fields stay as they are.
+     *
+     * @param array<string, mixed> $params
+     * @return array<string, mixed>
+     */
+    protected function limitFields(string $path, array $params): array
+    {
+        if (!in_array($path, self::CREDIT_PATHS, true)) {
+            return $params;
+        }
+        $limit = Budget::limit();
+        if ($limit <= 0) {
+            return $params;
+        }
+        $params['max_ai_credits'] = (string) $limit;
+        $params['start_timestamp'] = (string) Budget::monthStart();
         return $params;
     }
 }
