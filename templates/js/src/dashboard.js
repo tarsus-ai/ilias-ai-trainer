@@ -8,6 +8,7 @@
 import { format } from './helpers.js';
 import { post } from './net.js';
 import confirmDialog from './dialog.js';
+import BitsPanel from './bits.js';
 
 // ------------------------------------------------------------------
 // Teacher's material list
@@ -64,7 +65,11 @@ export default class Dashboard {
       spinner.hidden = !data.inflight;
     }
     const map = {
-      index: data.canindex, reindex: data.canreindex, remove: data.canremove, retry: data.canretry,
+      bits: data.canbits,
+      index: data.canindex,
+      reindex: data.canreindex,
+      remove: data.canremove,
+      retry: data.canretry,
     };
     row.querySelectorAll('[data-action]').forEach((button) => {
       const action = button.getAttribute('data-action');
@@ -245,6 +250,14 @@ export default class Dashboard {
     });
   }
 
+  /** The panel of the knowledge blocks, made when it is first opened. */
+  bitsPanel() {
+    if (this.panel === undefined) {
+      this.panel = this.root.querySelector('[data-region="tarsus-drawer"]') ? new BitsPanel(this, Dashboard.updateRow) : null;
+    }
+    return this.panel;
+  }
+
   init() {
     const self = this;
     this.root.addEventListener('click', (event) => {
@@ -274,6 +287,13 @@ export default class Dashboard {
       }
       const resourceid = row.getAttribute('data-resourceid');
       const action = button.getAttribute('data-action');
+      if (action === 'bits') {
+        const panel = self.bitsPanel();
+        if (panel) {
+          panel.open(row, button);
+        }
+        return;
+      }
       if (action === 'remove') {
         confirmDialog(self.root, {
           text: self.t('confirmremove_body'),

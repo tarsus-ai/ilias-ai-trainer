@@ -70,6 +70,15 @@ final class Presenter
     }
 
     /**
+     * Whether the brain holds blocks of a resource in the given status:
+     * the teacher may then look at them and change them.
+     */
+    public static function hasBits(string $status): bool
+    {
+        return in_array($status, [Status::INDEXED, Status::PENDING_REINDEX], true);
+    }
+
+    /**
      * The full presentational payload of one bit.
      *
      * @return array<string, mixed>
@@ -90,6 +99,8 @@ final class Presenter
             'canretry' => in_array('retry', $actions, true),
             // Only content the brain holds may be put in an object's scope.
             'caninclude' => $status === Status::INDEXED,
+            // The knowledge blocks panel: the blocks the brain made of it.
+            'canbits' => self::hasBits($status),
         ];
     }
 }

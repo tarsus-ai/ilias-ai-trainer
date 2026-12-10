@@ -54,7 +54,7 @@ class ilObjTarsusGUI extends ilObjectPluginGUI
 
     /** @var string[] Commands that answer JSON and need write permission. */
     private const AJAX_WRITE = [
-        'ajaxAction', 'ajaxInclude', 'ajaxSync',
+        'ajaxAction', 'ajaxInclude', 'ajaxSync', 'ajaxBits', 'ajaxEditBit', 'ajaxDeleteBit',
         'ajaxStats', 'ajaxHistory', 'ajaxAnalytics', 'ajaxSettings', 'ajaxSaveSettings',
     ];
 
@@ -642,12 +642,22 @@ class ilObjTarsusGUI extends ilObjectPluginGUI
                 'action' => 'ajaxAction',
                 'include' => 'ajaxInclude',
                 'sync' => 'ajaxSync',
+                'bits' => 'ajaxBits',
+                'editBit' => 'ajaxEditBit',
+                'deleteBit' => 'ajaxDeleteBit',
             ]),
             'batchLimit' => ClientInterface::BATCH_LIMIT,
             'strings' => $this->strings([
                 'confirmremove_body', 'dialog_cancel', 'unexpected_error', 'session_lost', 'sync_done', 'bulk_done',
                 'include_not_indexed', 'action_index', 'action_reindex', 'action_remove', 'action_retry',
+                // The knowledge blocks panel.
+                'loading', 'bits_hint', 'bits_replaced', 'bits_changed', 'bits_empty', 'bits_more',
+                'bits_count', 'bits_count_one', 'bits_count_more', 'bit_item', 'bit_edited', 'bit_edit', 'bit_delete',
+                'bit_title_label', 'bit_text_label', 'bit_text_required', 'bit_save', 'bit_saving', 'bit_saved', 'bit_cancel',
+                'bit_show_more', 'bit_show_less', 'bit_delete_confirm', 'bit_delete_yes', 'bit_deleting', 'bit_deleted',
+                'bit_last', 'bit_gone', 'bit_image_alt',
             ]),
+            'icons' => array_intersect_key(Icons::PATHS, array_flip(['edit', 'trash'])),
         ];
         $this->tpl->setContent(Views::materials('tarsus-materials-' . $object->getId(), $pageentries, $pager, $config, $counts));
     }
@@ -749,6 +759,44 @@ class ilObjTarsusGUI extends ilObjectPluginGUI
         $payload = Ilias::jsonPayload();
         $ids = array_values(array_filter(array_map('strval', (array) ($payload['resourceids'] ?? [])), 'strlen'));
         Ilias::sendJson($this->managerApi()->sync($ids));
+    }
+
+    /**
+     * One page of the knowledge blocks of a piece of material.
+     */
+    private function ajaxBits(): void
+    {
+        $payload = Ilias::jsonPayload();
+        Ilias::sendJson($this->managerApi()->bits(
+            (string) ($payload['resourceid'] ?? ''),
+            (string) ($payload['offset'] ?? '')
+        ));
+    }
+
+    /**
+     * Change the title and text of one knowledge block.
+     */
+    private function ajaxEditBit(): void
+    {
+        $payload = Ilias::jsonPayload();
+        Ilias::sendJson($this->managerApi()->editBit(
+            (string) ($payload['resourceid'] ?? ''),
+            (string) ($payload['bitid'] ?? ''),
+            (string) ($payload['title'] ?? ''),
+            (string) ($payload['text'] ?? '')
+        ));
+    }
+
+    /**
+     * Delete one knowledge block.
+     */
+    private function ajaxDeleteBit(): void
+    {
+        $payload = Ilias::jsonPayload();
+        Ilias::sendJson($this->managerApi()->deleteBit(
+            (string) ($payload['resourceid'] ?? ''),
+            (string) ($payload['bitid'] ?? '')
+        ));
     }
 
     // ------------------------------------------------------------------

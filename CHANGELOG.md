@@ -3,6 +3,17 @@
 All notable changes to the Tarsus plugin for ILIAS. The plugin follows
 [semantic versioning](https://semver.org/); the version is in `plugin.php`.
 
+## [2.3.0] – 2026-12-10
+
+Teachers can now read and correct what the coach knows.
+
+### Added
+
+- **Knowledge blocks** *(Wissensbausteine)* on the *Materials* tab. For indexed material, the button opens a panel that slides in from the right with the blocks Tarsus made from the material – the pieces the coach uses for its answers and sources. A teacher can correct a block's title and text, or delete a block; a changed block is marked *Edited*. The panel says that indexing the material again replaces the blocks and the changes – which also happens by itself when the material changes in the course. Tarsus keeps a material's last block: to remove everything, use **Remove** on the material.
+- Only users who may edit the object (*write* permission, like the rest of the *Materials* tab) see the panel. A block is changed or deleted only after the plugin has checked that it belongs to the material, and the material to the course. Everything else works as before: indexing, including material and the coach of the learners.
+
+To update, run the installer command again, then click **Update** and **Refresh Languages** in the plugin list (*Administration › Extending ILIAS › Plugins*). Your settings, material and learners' figures are kept.
+
 ## [2.2.2] – 2026-12-04
 
 The monthly limit now also holds at Tarsus.
@@ -229,6 +240,7 @@ First release for ILIAS 9, 10 and 11.
 - Default permissions seeded on first activation for course and group roles.
 - English and German.
 
+[2.3.0]: https://github.com/tarsus-ai/ilias-ai-trainer/releases/tag/v2.3.0
 [2.2.1]: https://github.com/tarsus-ai/ilias-ai-trainer/releases/tag/v2.2.1
 [2.2.0]: https://github.com/tarsus-ai/ilias-ai-trainer/releases/tag/v2.2.0
 [2.1.2]: https://github.com/tarsus-ai/ilias-ai-trainer/releases/tag/v2.1.2
