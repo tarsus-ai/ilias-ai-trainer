@@ -72,6 +72,38 @@ action_reindex#:#Re-index
 action_remove#:#Remove
 action_retry#:#Retry
 confirmremove_body#:#This material will be removed from the brain and will no longer be used to answer questions. You can re-index it again later.
+action_bits#:#Knowledge blocks
+bits_title#:#Knowledge blocks
+bits_hint#:#The learning companion uses these blocks for its answers and sources.
+bits_replaced#:#Re-indexing replaces them, and your changes are lost. This also happens on its own when the material changes in the course.
+bits_changed#:#This material has changed in the course. These blocks still hold the old version until it is re-indexed; then they are replaced, and your changes are lost.
+bits_empty#:#Tarsus did not make any blocks from this material.
+bits_more#:#Show more blocks
+bits_count#:#{count} blocks
+bits_count_one#:#1 block
+bits_count_more#:#At least {count} blocks
+bits_not_indexed#:#Only indexed material has knowledge blocks. Index it first.
+bit_item#:#Block {number}
+bit_edited#:#Edited
+bit_edit#:#Edit block {number}
+bit_delete#:#Delete block {number}
+bit_title_label#:#Title
+bit_text_label#:#Text
+bit_text_required#:#Please enter a text.
+bit_too_long#:#The title or the text is too long.
+bit_save#:#Save
+bit_saving#:#Saving …
+bit_saved#:#Your changes have been saved.
+bit_cancel#:#Cancel
+bit_show_more#:#Show more
+bit_show_less#:#Show less
+bit_delete_confirm#:#Delete this block? The learning companion will no longer know it.
+bit_delete_yes#:#Yes, delete block
+bit_deleting#:#Deleting …
+bit_deleted#:#The block has been deleted.
+bit_last#:#The last block stays. To remove everything, use Remove on the material.
+bit_gone#:#This block no longer exists: the material was re-indexed. The list is now up to date.
+bit_image_alt#:#Block image
 pager#:#Pages
 pager_previous#:#Previous
 pager_next#:#Next

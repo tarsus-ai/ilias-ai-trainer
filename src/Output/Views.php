@@ -148,6 +148,8 @@ final class Views
 
     /**
      * The teacher's material list with status, inclusion switch and actions.
+     * The knowledge blocks of a piece of material open in the panel sliding
+     * in from the right.
      *
      * @param array<int, array<string, mixed>> $rows Presenter rows plus name, url, typelabel, title.
      */
@@ -202,6 +204,7 @@ final class Views
                 . self::t('col_included') . '"' . ($row['included'] ? ' checked' : '') . ($row['caninclude'] ? '' : ' disabled')
                 . '><span class="tarsus-switch__track" aria-hidden="true"></span></label></td>'
                 . '<td><div class="tarsus-actions">'
+                . self::actionButton('bits', 'tarsus-btn--bits', $row['canbits'] ?? false, Html::icon('blocks'))
                 . self::actionButton('index', 'tarsus-btn--primary', $row['canindex'])
                 . self::actionButton('reindex', '', $row['canreindex'])
                 . self::actionButton('retry', 'tarsus-btn--warning', $row['canretry'])
@@ -210,14 +213,36 @@ final class Views
                 . '</tr>';
         }
 
-        $html .= '</tbody></table></div>' . $pager . '</div>';
+        $html .= '</tbody></table></div>' . $pager . self::bitsDrawer($rootid) . '</div>';
         return $html;
     }
 
-    private static function actionButton(string $action, string $modifier, bool $visible): string
+    private static function actionButton(string $action, string $modifier, bool $visible, string $icon = ''): string
     {
         return '<button type="button" class="tarsus-btn tarsus-btn--sm ' . $modifier . '" data-action="' . $action . '"'
-            . ($visible ? '' : ' hidden') . '>' . self::t('action_' . $action) . '</button>';
+            . ($visible ? '' : ' hidden') . '>' . $icon . self::t('action_' . $action) . '</button>';
+    }
+
+    /**
+     * The panel of the knowledge blocks: the script fills it with the
+     * blocks of one piece of material.
+     */
+    private static function bitsDrawer(string $rootid): string
+    {
+        $id = Html::e($rootid);
+        return '<div class="tarsus-drawer" data-region="tarsus-drawer" hidden>'
+            . '<div class="tarsus-drawer__backdrop" data-bits="close"></div>'
+            . '<div class="tarsus-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="' . $id . '-drawer-title"'
+            . ' aria-describedby="' . $id . '-drawer-subtitle" tabindex="-1">'
+            . '<div class="tarsus-drawer__head"><div class="tarsus-drawer__heading">'
+            . '<h2 class="tarsus-drawer__title" id="' . $id . '-drawer-title" data-region="drawer-title" tabindex="-1">' . self::t('bits_title') . '</h2>'
+            . '<p class="tarsus-drawer__subtitle" id="' . $id . '-drawer-subtitle" data-region="drawer-subtitle"></p>'
+            . '</div>'
+            . '<button type="button" class="tarsus-drawer__close" data-bits="close" title="' . self::t('panel_close') . '" aria-label="'
+            . self::t('panel_close') . '">' . Html::icon('close') . '</button></div>'
+            . '<div class="tarsus-drawer__body" data-region="drawer-body"></div>'
+            . '<div class="tarsus-sr-only" data-region="drawer-announcer" role="status" aria-live="polite" aria-atomic="true"></div>'
+            . '</div></div>';
     }
 
     /**

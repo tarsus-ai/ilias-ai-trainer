@@ -72,6 +72,38 @@ action_reindex#:#Neu indexieren
 action_remove#:#Entfernen
 action_retry#:#Erneut versuchen
 confirmremove_body#:#Dieses Material wird aus dem Brain entfernt und nicht mehr zur Beantwortung von Fragen verwendet. Sie können es später erneut indexieren.
+action_bits#:#Wissensbausteine
+bits_title#:#Wissensbausteine
+bits_hint#:#Der Lernbegleiter nutzt diese Bausteine für seine Antworten und Quellenangaben.
+bits_replaced#:#Erneutes Indexieren ersetzt sie, und Ihre Änderungen gehen verloren. Das geschieht auch von selbst, wenn sich das Material im Kurs ändert.
+bits_changed#:#Dieses Material hat sich im Kurs geändert. Die Bausteine enthalten noch die alte Fassung, bis es neu indexiert wird; dann werden sie ersetzt, und Ihre Änderungen gehen verloren.
+bits_empty#:#Tarsus hat aus diesem Material keine Bausteine gemacht.
+bits_more#:#Weitere Bausteine anzeigen
+bits_count#:#{count} Bausteine
+bits_count_one#:#1 Baustein
+bits_count_more#:#Mindestens {count} Bausteine
+bits_not_indexed#:#Nur indexiertes Material hat Wissensbausteine. Indexieren Sie es zuerst.
+bit_item#:#Baustein {number}
+bit_edited#:#Bearbeitet
+bit_edit#:#Baustein {number} bearbeiten
+bit_delete#:#Baustein {number} löschen
+bit_title_label#:#Titel
+bit_text_label#:#Text
+bit_text_required#:#Bitte geben Sie einen Text ein.
+bit_too_long#:#Der Titel oder der Text ist zu lang.
+bit_save#:#Speichern
+bit_saving#:#Wird gespeichert …
+bit_saved#:#Ihre Änderungen wurden gespeichert.
+bit_cancel#:#Abbrechen
+bit_show_more#:#Mehr anzeigen
+bit_show_less#:#Weniger anzeigen
+bit_delete_confirm#:#Diesen Baustein löschen? Der Lernbegleiter kennt ihn danach nicht mehr.
+bit_delete_yes#:#Ja, Baustein löschen
+bit_deleting#:#Wird gelöscht …
+bit_deleted#:#Der Baustein wurde gelöscht.
+bit_last#:#Der letzte Baustein bleibt. Um alles zu entfernen, nutzen Sie „Entfernen“ beim Material.
+bit_gone#:#Diesen Baustein gibt es nicht mehr: Das Material wurde neu indexiert. Die Liste ist jetzt aktuell.
+bit_image_alt#:#Bild des Bausteins
 pager#:#Seiten
 pager_previous#:#Zurück
 pager_next#:#Weiter

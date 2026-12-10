@@ -118,6 +118,117 @@ class MockClient implements ClientInterface
         return $result;
     }
 
+    // ------------------------------------------------------------------
+    // Knowledge blocks
+    // ------------------------------------------------------------------
+
+    /** Sample blocks of every resource. */
+    private const SAMPLE_BITS = 3;
+
+    /**
+     * Three sample blocks of the resource, on one page (the offset is
+     * ignored: there is one page).
+     */
+    public function listBits(string $resourceid, string $offset, int $limit): array
+    {
+        $this->maybeFail();
+
+        $bits = [];
+        for ($number = 1; $number <= min(self::SAMPLE_BITS, max(1, $limit)); $number++) {
+            $bits[] = self::sampleBit($resourceid, self::sampleBitId($resourceid, (string) $number), $number);
+        }
+        return ['bits' => $bits, 'offset' => ''];
+    }
+
+    /**
+     * The sample blocks with these ids. A sample block's id names its
+     * resource, so it is found again in a later request.
+     */
+    public function findBits(array $bitids): array
+    {
+        $this->maybeFail();
+
+        $found = [];
+        foreach (array_unique(array_map('strval', $bitids)) as $bitid) {
+            $resourceid = self::sampleBitSource($bitid);
+            if ($resourceid !== '') {
+                $found[] = self::sampleBit($resourceid, $bitid, 1);
+            }
+        }
+        return $found;
+    }
+
+    /**
+     * A sample block with the new title and text, under a new id, marked
+     * as changed by a person.
+     */
+    public function editBit(string $bitid, string $title, string $text): array
+    {
+        $this->maybeFail();
+
+        $resourceid = self::sampleBitSource($bitid);
+        if ($resourceid === '') {
+            throw new TransportException(400, 'mock block unknown', 'BIT ID IS UNAVAILABLE OR NO LONGER AVAILABLE');
+        }
+        $newid = self::sampleBitId($resourceid, 'e' . substr(sha1($bitid . "\n" . $title . "\n" . $text), 0, 12));
+        return self::sampleBit($resourceid, $newid, 1, $title, $text);
+    }
+
+    /**
+     * Confirm the deletion of a sample block of the resource.
+     */
+    public function deleteBit(string $bitid, string $resourceid): bool
+    {
+        $this->maybeFail();
+
+        if (self::sampleBitSource($bitid) !== $resourceid) {
+            throw new TransportException(400, 'mock block unknown', 'BIT ID IS UNAVAILABLE OR NO LONGER AVAILABLE');
+        }
+        return true;
+    }
+
+    /**
+     * The id of a sample block: it carries its resource.
+     */
+    private static function sampleBitId(string $resourceid, string $suffix): string
+    {
+        return 'mock-' . bin2hex($resourceid) . '-' . $suffix;
+    }
+
+    /**
+     * The resource a sample block's id carries, or '' for any other id.
+     */
+    private static function sampleBitSource(string $bitid): string
+    {
+        $parts = explode('-', $bitid);
+        if (count($parts) !== 3 || $parts[0] !== 'mock' || $parts[2] === '') {
+            return '';
+        }
+        $hex = $parts[1];
+        if ($hex === '' || strlen($hex) % 2 !== 0 || !ctype_xdigit($hex)) {
+            return '';
+        }
+        return (string) hex2bin($hex);
+    }
+
+    /**
+     * One sample block, as the HTTP client returns blocks. A changed block
+     * has a title and a text of its own.
+     *
+     * @return array<string, mixed>
+     */
+    private static function sampleBit(string $resourceid, string $bitid, int $number, ?string $title = null, ?string $text = null): array
+    {
+        return HttpClient::blockItem([
+            'id' => $bitid,
+            'type' => 'text',
+            'title' => $title ?? 'Sample block ' . $number,
+            'text' => $text ?? 'Sample block ' . $number . ' of this material, as Tarsus makes it from the text.',
+            'redacted' => $text !== null,
+            'metadata' => ['sourceId' => $resourceid, 'bitPositionInSource' => $number],
+        ]);
+    }
+
     public function listVoices(): array
     {
         $this->maybeFail();
