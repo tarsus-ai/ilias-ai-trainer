@@ -135,7 +135,7 @@ final class Views
             . '<span data-region="practice-label">' . self::t('practice_start') . '</span>'
             . '<span class="tarsus-practice-next__icon">' . Html::icon('send') . '</span>'
             . '<span class="tarsus-spinner tarsus-spinner--light tarsus-hidden" data-region="next-spinner" aria-hidden="true"></span></button>'
-            . '<button class="tarsus-btn tarsus-btn--primary tarsus-chat-submit" type="submit">'
+            . '<button class="tarsus-btn tarsus-btn--primary tarsus-chat-submit" type="submit" disabled>'
             . '<span class="tarsus-spinner tarsus-spinner--light tarsus-hidden" data-region="send-spinner" aria-hidden="true"></span>'
             . '<span>' . self::t('send') . '</span>' . Html::icon('send') . '</button>'
             . '</div>'

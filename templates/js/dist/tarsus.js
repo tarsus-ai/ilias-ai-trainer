@@ -3626,6 +3626,12 @@
           self.handleSubmit(event);
         });
       }
+      // Send comes switched off in the page: a click before this point would
+      // send the bare form and leave the page. From here on the coach handles it.
+      const submit = this.q('.tarsus-chat-submit');
+      if (submit) {
+        submit.disabled = false;
+      }
       const input = this.q('.tarsus-chat-input');
       if (input) {
         input.addEventListener('input', () => {
