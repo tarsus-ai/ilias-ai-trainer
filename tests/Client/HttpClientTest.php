@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace TarsusIlias\Tests\Client;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use TarsusIlias\Client\ConfigurationException;
 use TarsusIlias\Client\HttpClient;
@@ -53,6 +54,55 @@ final class HttpClientTest extends TestCase
     {
         $this->assertSame('license_key', HttpClient::LICENSE_FIELD, 'switching the transport is a one-line change');
     }
+
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function states(): array
+    {
+        return ['ask' => ['ask'], 'learn' => ['learn'], 'practice' => ['practice'], 'discuss' => ['discuss']];
+    }
+
+    /**
+     * Adaptive language travels with every generation call as 'true' or
+     * 'false' (Tarsus refuses anything else), right after
+     * visual_accessibility; nothing else in the call changes.
+     */
+    #[DataProvider('states')]
+    public function testGenerationFieldsCarryAdaptiveLanguage(string $state): void
+    {
+        $client = new InspectableClient('https://brain.example', 'key-1', 'brain-1');
+        $params = ['contextid' => 'ctx', 'conversationstyle' => 2, 'visualaccessibility' => true, 'anticheat' => true];
+
+        $absent = $client->generation($params, $state);
+        $off = $client->generation($params + ['adaptivelanguage' => false], $state);
+        $on = $client->generation($params + ['adaptivelanguage' => true], $state);
+
+        $this->assertSame('false', $absent['adaptive_language'], 'not set: off');
+        $this->assertSame('false', $off['adaptive_language']);
+        $this->assertSame('true', $on['adaptive_language']);
+        $this->assertSame($absent, $off, 'off is exactly what was sent before the option existed, plus the field');
+
+        $keys = array_keys($on);
+        $this->assertSame(array_search('visual_accessibility', $keys, true) + 1, array_search('adaptive_language', $keys, true));
+        unset($on['adaptive_language'], $off['adaptive_language']);
+        $this->assertSame($off, $on, 'the option changes no other field');
+        $this->assertSame('true', $on['visual_accessibility'], 'the neighbour keeps its own value');
+        $this->assertSame('true', $on['anti_cheat']);
+        $this->assertSame($state, $on['state']);
+    }
+
+    /**
+     * Only true switches it on: values from an older settings row (0, 1,
+     * '', null) behave as stored.
+     */
+    public function testOnlyATrueSettingSwitchesItOn(): void
+    {
+        $client = new InspectableClient('https://brain.example', 'key-1', 'brain-1');
+        foreach ([[null, 'false'], [0, 'false'], ['', 'false'], ['0', 'false'], [1, 'true'], ['1', 'true'], [true, 'true']] as [$value, $sent]) {
+            $this->assertSame($sent, $client->generation(['adaptivelanguage' => $value], 'ask')['adaptive_language'], var_export($value, true));
+        }
+    }
 }
 
 /**
@@ -74,5 +124,18 @@ final class InspectableClient extends HttpClient
         $method = new \ReflectionMethod(HttpClient::class, 'brain');
         $method->setAccessible(true);
         return (string) $method->invoke($this);
+    }
+
+    /**
+     * The fields every generation call shares.
+     *
+     * @param array<string, mixed> $params
+     * @return array<string, string>
+     */
+    public function generation(array $params, string $state): array
+    {
+        $method = new \ReflectionMethod(HttpClient::class, 'generationFields');
+        $method->setAccessible(true);
+        return (array) $method->invoke($this, $params, $state);
     }
 }

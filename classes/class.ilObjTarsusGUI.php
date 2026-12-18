@@ -922,6 +922,8 @@ class ilObjTarsusGUI extends ilObjectPluginGUI
                 ->withValue($settings->referencesenabled),
             'visualaccessibility' => $field->checkbox($this->txt('visualaccessibility'), $this->txt('visualaccessibility_help'))
                 ->withValue($settings->visualaccessibility),
+            'adaptivelanguage' => $field->checkbox($this->txt('adaptivelanguage'), $this->txt('adaptivelanguage_help'))
+                ->withValue($settings->adaptivelanguage),
             'thinkinglevel' => $thinking->withValue(self::option($settings->thinkinglevel, [1 => '', 2 => '', 3 => '', 4 => ''])),
         ];
 
@@ -1087,9 +1089,9 @@ class ilObjTarsusGUI extends ilObjectPluginGUI
         $input = [];
         foreach ([
             'askenabled', 'testenabled', 'buildenabled', 'discussenabled', 'interactiontype', 'voiceinput',
-            'referencesenabled', 'visualaccessibility', 'thinkinglevel', 'dqr', 'industry', 'anticheat',
-            'conversationstyle', 'taxonomylevels', 'qtypes1', 'qtypes2', 'qtypes3', 'operators', 'learntempo',
-            'learningmethod', 'gifenabled', 'completionprogress',
+            'referencesenabled', 'visualaccessibility', 'adaptivelanguage', 'thinkinglevel', 'dqr', 'industry',
+            'anticheat', 'conversationstyle', 'taxonomylevels', 'qtypes1', 'qtypes2', 'qtypes3', 'operators',
+            'learntempo', 'learningmethod', 'gifenabled', 'completionprogress',
         ] as $name) {
             $input[$name] = $values[$name] ?? null;
         }

@@ -57,6 +57,7 @@ final class Conversation
             'interactiontype' => $settings->effectiveInteraction(),
             'thinkinglevel' => $settings->thinkinglevel,
             'visualaccessibility' => $settings->visualaccessibility,
+            'adaptivelanguage' => $settings->adaptivelanguage,
             'robotname' => Config::robotName(),
             'robotid' => Config::robotId(),
             'robotdescription' => Config::robotDescription(),

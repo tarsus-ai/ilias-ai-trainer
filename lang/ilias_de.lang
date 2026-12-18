@@ -501,6 +501,8 @@ referencesenabled#:#Referenzen anzeigen
 referencesenabled_help#:#Teilnehmer haben die Möglichkeit, die Referenzen zur Frage anzuschauen.
 visualaccessibility#:#Barrierefreie Inhalte
 visualaccessibility_help#:#Bilder und andere visuelle Inhalte des KI-Trainers kommen mit einer Beschreibung.
+adaptivelanguage#:#Adaptive Sprache
+adaptivelanguage_help#:#Wenn aktiviert, erkennt der KI-Trainer an den eigenen Worten der Lernenden, wenn ihnen die Sprache schwerfällt, und verwendet dann viel einfachere Sprache, bis hin zu sehr einfachen Sätzen, ohne nachzufragen.
 thinkinglevel#:#Denkaufwand
 thinkinglevel_help#:#Wie gründlich der KI-Trainer nachdenkt. Wird bei jeder Anfrage an Tarsus mitgeschickt; was er kostet, zeigt die Nutzung von Tarsus.
 thinking_fast#:#Schnell

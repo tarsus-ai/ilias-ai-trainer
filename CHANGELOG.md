@@ -3,6 +3,16 @@
 All notable changes to the Tarsus plugin for ILIAS. The plugin follows
 [semantic versioning](https://semver.org/); the version is in `plugin.php`.
 
+## [2.4.0] – 2026-12-18
+
+A new option for learners who find the language hard.
+
+### Added
+
+- **Adaptive language** *(Adaptive Sprache)* in the object's settings and in the settings panel of the coach, right after *Accessible content*. When it is on, the AI trainer notices from the learner's own words in *Ask a question*, *Build knowledge* and *Live interaction* when the language is hard for them, and then uses much simpler language – down to a very basic level (CEFR A1), with short sentences and everyday words. It does not ask the learner and does not mention it; the content and the language of the answers stay the same. The option is off for every existing object and for new ones until a teacher switches it on, and a copy of an object keeps it.
+
+To update, run the installer command again, then click **Update** and **Refresh Languages** in the plugin list (*Administration › Extending ILIAS › Plugins*). Your settings, material and learners' figures are kept.
+
 ## [2.3.0] – 2026-12-10
 
 Teachers can now read and correct what the coach knows.
@@ -240,6 +250,7 @@ First release for ILIAS 9, 10 and 11.
 - Default permissions seeded on first activation for course and group roles.
 - English and German.
 
+[2.4.0]: https://github.com/tarsus-ai/ilias-ai-trainer/releases/tag/v2.4.0
 [2.3.0]: https://github.com/tarsus-ai/ilias-ai-trainer/releases/tag/v2.3.0
 [2.2.1]: https://github.com/tarsus-ai/ilias-ai-trainer/releases/tag/v2.2.1
 [2.2.0]: https://github.com/tarsus-ai/ilias-ai-trainer/releases/tag/v2.2.0

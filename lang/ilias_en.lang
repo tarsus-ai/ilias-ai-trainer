@@ -501,6 +501,8 @@ referencesenabled#:#Show references
 referencesenabled_help#:#Participants can look at the references of an answer.
 visualaccessibility#:#Accessible content
 visualaccessibility_help#:#Pictures and other visual content of the AI trainer come with a description.
+adaptivelanguage#:#Adaptive language
+adaptivelanguage_help#:#When enabled, the AI trainer notices from the learner's own words when the language is hard for them and then uses much simpler language, down to a very basic level, without asking.
 thinkinglevel#:#Thinking effort
 thinkinglevel_help#:#How thoroughly the AI trainer thinks. Sent to Tarsus with every request; what it costs shows in the Tarsus usage.
 thinking_fast#:#Fast

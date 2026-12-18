@@ -131,6 +131,7 @@ final class SettingsApi
                     ],
                     ['name' => 'referencesenabled', 'type' => 'checkbox', 'label' => self::t('referencesenabled'), 'help' => self::t('referencesenabled_help'), 'value' => $s->referencesenabled],
                     ['name' => 'visualaccessibility', 'type' => 'checkbox', 'label' => self::t('visualaccessibility'), 'help' => self::t('visualaccessibility_help'), 'value' => $s->visualaccessibility],
+                    ['name' => 'adaptivelanguage', 'type' => 'checkbox', 'label' => self::t('adaptivelanguage'), 'help' => self::t('adaptivelanguage_help'), 'value' => $s->adaptivelanguage],
                 ]],
                 ['title' => self::t('thinkinglevel'), 'help' => self::t('thinkinglevel_help'), 'fields' => [
                     ['name' => 'thinkinglevel', 'type' => 'cards', 'label' => self::t('thinkinglevel'), 'options' => $levels, 'value' => (string) $s->thinkinglevel],
@@ -229,6 +230,7 @@ final class SettingsApi
         }
         $s->referencesenabled = $bool('referencesenabled', $s->referencesenabled);
         $s->visualaccessibility = $bool('visualaccessibility', $s->visualaccessibility);
+        $s->adaptivelanguage = $bool('adaptivelanguage', $s->adaptivelanguage);
         if (array_key_exists('thinkinglevel', $values) && in_array((int) $values['thinkinglevel'], Settings::THINKING_LEVELS, true)) {
             $s->thinkinglevel = (int) $values['thinkinglevel'];
         }

@@ -48,6 +48,8 @@ final class Settings
     public int $thinkinglevel = self::DEFAULT_THINKING_LEVEL;
     /** Pictures and other visual content come with a description. */
     public bool $visualaccessibility = false;
+    /** Simpler language when the learner's own words show that the language is hard for them. */
+    public bool $adaptivelanguage = false;
     /** Learners may look at the sources of an answer. */
     public bool $referencesenabled = true;
     /** Learners may speak their question in Ask a question. */
@@ -89,6 +91,7 @@ final class Settings
         $settings->gifenabled = !empty($row['gif_on']);
         $settings->thinkinglevel = self::within((int) ($row['think_level'] ?? self::DEFAULT_THINKING_LEVEL), self::THINKING_LEVELS, self::DEFAULT_THINKING_LEVEL);
         $settings->visualaccessibility = !empty($row['visual_acc']);
+        $settings->adaptivelanguage = !empty($row['adaptive_lang']);
         $settings->referencesenabled = !isset($row['refs_on']) || !empty($row['refs_on']);
         $settings->voiceinput = !isset($row['voice_on']) || !empty($row['voice_on']);
         $settings->learningmethod = Didactics::learningMethod((string) ($row['learn_method'] ?? ''));
@@ -117,6 +120,7 @@ final class Settings
             'gif_on' => ['integer', $this->gifenabled ? 1 : 0],
             'think_level' => ['integer', self::within($this->thinkinglevel, self::THINKING_LEVELS, self::DEFAULT_THINKING_LEVEL)],
             'visual_acc' => ['integer', $this->visualaccessibility ? 1 : 0],
+            'adaptive_lang' => ['integer', $this->adaptivelanguage ? 1 : 0],
             'refs_on' => ['integer', $this->referencesenabled ? 1 : 0],
             'voice_on' => ['integer', $this->voiceinput ? 1 : 0],
             'learn_method' => ['text', Didactics::learningMethod($this->learningmethod)],
