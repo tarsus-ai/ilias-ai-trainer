@@ -250,6 +250,7 @@ First release for ILIAS 9, 10 and 11.
 - Default permissions seeded on first activation for course and group roles.
 - English and German.
 
+[2.4.0]: https://github.com/tarsus-ai/ilias-ai-trainer/releases/tag/v2.4.0
 [2.3.0]: https://github.com/tarsus-ai/ilias-ai-trainer/releases/tag/v2.3.0
 [2.2.1]: https://github.com/tarsus-ai/ilias-ai-trainer/releases/tag/v2.2.1
 [2.2.0]: https://github.com/tarsus-ai/ilias-ai-trainer/releases/tag/v2.2.0
