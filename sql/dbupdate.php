@@ -172,3 +172,13 @@ if ($ilDB->tableExists('rep_robj_xtar_data')) {
     }
 }
 ?>
+<#11>
+<?php
+// Adaptive language: simpler language when the learner's own words show that
+// the language is hard for them. Off for every existing object.
+if ($ilDB->tableExists('rep_robj_xtar_data') && !$ilDB->tableColumnExists('rep_robj_xtar_data', 'adaptive_lang')) {
+    $ilDB->addTableColumn('rep_robj_xtar_data', 'adaptive_lang', [
+        'type' => 'integer', 'length' => 1, 'notnull' => true, 'default' => 0,
+    ]);
+}
+?>
