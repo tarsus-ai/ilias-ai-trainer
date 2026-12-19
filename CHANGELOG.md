@@ -3,6 +3,16 @@
 All notable changes to the Tarsus plugin for ILIAS. The plugin follows
 [semantic versioning](https://semver.org/); the version is in `plugin.php`.
 
+## [2.4.1] – 2026-12-18
+
+A small fix for the *Send* button of the coach.
+
+### Fixed
+
+- *Send* waits until the coach has finished loading. Until now, a click on *Send* in the first moments after the page opened – on a slow connection, a few seconds – led to ILIAS's page *The requested page could not be found.*, and the typed question was lost. Now *Send* stays greyed out for that moment and switches on by itself; what was typed stays in the box.
+
+To update, run the installer command again, then click **Update** in the plugin list (*Administration › Extending ILIAS › Plugins*). Your settings, material and learners' figures are kept.
+
 ## [2.4.0] – 2026-12-18
 
 A new option for learners who find the language hard.
@@ -250,6 +260,7 @@ First release for ILIAS 9, 10 and 11.
 - Default permissions seeded on first activation for course and group roles.
 - English and German.
 
+[2.4.1]: https://github.com/tarsus-ai/ilias-ai-trainer/releases/tag/v2.4.1
 [2.4.0]: https://github.com/tarsus-ai/ilias-ai-trainer/releases/tag/v2.4.0
 [2.3.0]: https://github.com/tarsus-ai/ilias-ai-trainer/releases/tag/v2.3.0
 [2.2.1]: https://github.com/tarsus-ai/ilias-ai-trainer/releases/tag/v2.2.1
